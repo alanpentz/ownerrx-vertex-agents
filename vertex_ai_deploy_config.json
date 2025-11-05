@@ -1,0 +1,84 @@
+{
+  "project_id": "reflected-gamma-475220-v1",
+  "location": "us-central1",
+  "agent_name": "ownerrx-coaching-orchestrator",
+  "display_name": "OwnerRx Client Coaching Orchestrator",
+  "description": "Complete coaching session processing with comprehensive analysis, action items tracking, and longitudinal client development patterns",
+
+  "storage": {
+    "staging_bucket": "gs://ownerrx-agent-staging",
+    "data_bucket": "gs://ownerrx-coaching-data",
+    "clients_path": "gs://ownerrx-coaching-data/clients",
+    "sessions_path": "gs://ownerrx-coaching-data/sessions"
+  },
+
+  "requirements": [
+    "google-cloud-aiplatform[adk,agent_engines]>=1.124.0",
+    "google-cloud-storage>=2.18.0",
+    "google-cloud-firestore>=2.13.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0"
+  ],
+
+  "agent_config": {
+    "enable_tracing": true,
+    "enable_logging": true,
+    "session_management": "vertex_ai",
+    "timeout_seconds": 300
+  },
+
+  "deployment_options": {
+    "min_replicas": 0,
+    "max_replicas": 10,
+    "machine_type": "n1-standard-2"
+  },
+
+  "agents": [
+    {
+      "name": "coaching_analysis_agent",
+      "type": "analysis",
+      "description": "Deep analysis of coaching sessions for strategic insights"
+    },
+    {
+      "name": "session_orchestrator_agent",
+      "type": "orchestration",
+      "description": "Coordinates session deliverables and action items"
+    },
+    {
+      "name": "longitudinal_tracking_agent",
+      "type": "tracking",
+      "description": "Pattern recognition and opportunity identification"
+    }
+  ],
+
+  "tools": [
+    "analyze_coaching_session",
+    "generate_session_summary",
+    "generate_action_items_tracking",
+    "generate_followup_email",
+    "generate_next_session_agenda",
+    "generate_longitudinal_analysis"
+  ],
+
+  "modifications_needed": {
+    "storage": "Replace local file system with GCS",
+    "entry_point": "Create root_agent for Vertex AI deployment",
+    "configuration": "Update paths to use cloud storage",
+    "testing": "Create test suite for deployed agent"
+  },
+
+  "estimated_costs": {
+    "monthly_sessions": 100,
+    "agent_hosting": "$20-50",
+    "model_inference": "$50-150",
+    "storage": "$1-5",
+    "total_estimated": "$70-200"
+  },
+
+  "notes": [
+    "Agent is compatible with Vertex AI Agent Engine",
+    "Built using Google ADK framework",
+    "Requires modifications for cloud storage",
+    "Can be integrated with agent-project-manager via API"
+  ]
+}

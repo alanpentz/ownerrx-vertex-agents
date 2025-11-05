@@ -1,0 +1,3 @@
+# Minimal Cloud Function Requirements
+functions-framework==3.*
+google-cloud-aiplatform[agent_engines]>=1.124.0

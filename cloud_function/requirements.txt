@@ -1,0 +1,13 @@
+# Cloud Function Requirements
+
+# Google Cloud
+functions-framework==3.*
+google-cloud-aiplatform[agent_engines]==1.124.0
+google-auth==2.41.1
+google-api-python-client==2.184.0
+google-auth-oauthlib==1.2.0
+google-auth-httplib2==0.2.0
+
+# Configuration
+python-dotenv==1.1.1
+pyyaml==6.0.3
